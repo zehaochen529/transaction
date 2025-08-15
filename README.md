@@ -48,7 +48,7 @@ mvn clean package
 
 ### 本地运行
 ```bash
-java -jar target/transaction-*.jar
+java -jar target/transaction-1.0.0-prod.jar
 ```
 
 ### 构建镜像
