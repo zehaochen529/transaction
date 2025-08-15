@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transaction-system
+  namespace: default
+spec:
+  replicas: 1 # 基于内存的交易系统，应该不需要多个
+  selector:
+    matchLabels:
+      app: transaction-system
+  template:
+    metadata:
+      labels:
+        app: transaction-system
+    spec:
+      containers:
+        - name: transaction-app
+          image: transaction-system:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+      restartPolicy: Always
